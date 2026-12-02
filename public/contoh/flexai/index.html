@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise Flexbox - AI Cards</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f0f1a;
+    color: #ffffff;
+    padding: 60px 20px;
+  }
+
+  /* ======================================
+     JAWABAN: SECTION DENGAN DISPLAY FLEX
+     ====================================== */
+  .ai-cards-section {
+    display: flex;             /* Mengaktifkan flexbox pada container ini */
+    flex-direction: row;       /* Anak-anaknya disusun ke samping (default, tapi ditulis eksplisit biar jelas) */
+    justify-content: center;   /* Kartu-kartu di-center secara horizontal */
+    align-items: stretch;      /* Semua kartu tingginya disamakan (ikut kartu tertinggi) */
+    gap: 24px;                 /* Jarak antar kartu, tanpa perlu margin manual */
+    flex-wrap: wrap;           /* Kalau layar sempit, kartu boleh turun ke baris baru */
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .ai-card {
+    flex: 1 1 300px;           /* grow: 1, shrink: 1, basis: 300px -> kartu fleksibel tapi minimal 300px */
+    background: #1a1a2e;
+    border: 1px solid #2e2e4d;
+    border-radius: 16px;
+    padding: 32px 24px;
+    display: flex;             /* Flex juga dipakai DI DALAM kartu, untuk menyusun konten secara vertikal */
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .ai-card:hover {
+    transform: translateY(-8px);
+    border-color: #7c5cff;
+  }
+
+  .ai-card .icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .ai-card.chat .icon    { background: linear-gradient(135deg, #7c5cff, #5c8dff); }
+  .ai-card.vision .icon  { background: linear-gradient(135deg, #ff5ca8, #ff8a5c); }
+  .ai-card.voice .icon   { background: linear-gradient(135deg, #5cffb0, #5cc8ff); }
+
+  .ai-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .ai-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #b3b3cc;
+    margin-bottom: 20px;
+  }
+
+  .ai-card button {
+    margin-top: auto;          /* Mendorong tombol ke bawah kartu, walau tinggi kartu beda-beda */
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #7c5cff;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .page-title h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .page-title p {
+    color: #8888a8;
+  }
+</style>
+</head>
+<body>
+
+  <div class="page-title">
+    <h1>AI Tools Kami</h1>
+    <p>Contoh 3 kartu bertema AI yang disusun ke samping pakai flexbox</p>
+  </div>
+
+  <!-- SECTION UTAMA: inilah bagian yang pakai display: flex -->
+  <section class="ai-cards-section">
+
+    <div class="ai-card chat">
+      <div class="icon">💬</div>
+      <h3>AI Chat Assistant</h3>
+      <p>Asisten percakapan cerdas yang bisa menjawab pertanyaan dan membantu tugas harian kamu.</p>
+      <button>Coba Sekarang</button>
+    </div>
+
+    <div class="ai-card vision">
+      <div class="icon">🖼️</div>
+      <h3>AI Image Vision</h3>
+      <p>Mendeteksi dan menganalisis gambar secara otomatis menggunakan model computer vision.</p>
+      <button>Coba Sekarang</button>
+    </div>
+
+    <div class="ai-card voice">
+      <div class="icon">🎙️</div>
+      <h3>AI Voice Generator</h3>
+      <p>Mengubah teks menjadi suara natural untuk konten video dan narasi otomatis.</p>
+      <button>Coba Sekarang</button>
+    </div>
+
+  </section>
+
+</body>
+</html>
