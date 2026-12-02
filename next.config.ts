@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
       { source: "/bootcamp.html", destination: "/", permanent: true },
     ];
   },
+  // Halaman contoh hasil akhir latihan (pindahan dari creativweb.id) ada di
+  // public/contoh/<nama>/index.html. Next tidak otomatis melayani index.html
+  // di folder public, jadi /contoh/<nama> diarahkan ke file tersebut.
+  async rewrites() {
+    return [{ source: "/contoh/:nama", destination: "/contoh/:nama/index.html" }];
+  },
   experimental: {
     serverActions: {
       // Upload gambar blog lewat server action (maks 4MB per file)

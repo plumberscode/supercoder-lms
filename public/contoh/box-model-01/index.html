@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Saya</title>
+
+  <!-- 2 Google Fonts: Poppins (judul) dan Lora (isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Halaman ini hanya memakai: width, padding, border, margin, border-radius.
+       Semua kotak disusun ke bawah, tanpa flex dan tanpa inline-block. */
+
+    body {
+      font-family: 'Lora', serif;
+      background-color: #e3f2fd;
+      color: #333333;
+      margin: 0;
+      padding: 30px 0;
+    }
+
+    /* Pembungkus: lebar tetap dan rata tengah */
+    .wadah {
+      width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Kotak judul di atas */
+    .header {
+      background-color: #1565c0;
+      color: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      margin: 0 0 5px 0;
+    }
+
+    .header p {
+      margin: 0;
+    }
+
+    /* Kotak isi (dipakai 3 kali) */
+    .kotak {
+      background-color: #ffffff;
+      padding: 20px 25px;
+      border: 3px solid #1565c0;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .kotak h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px;
+      color: #1565c0;
+      margin: 0 0 10px 0;
+    }
+
+    .kotak p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* Kotak khusus dengan garis di sisi kiri saja */
+    .kotak-khusus {
+      border: none;
+      border-left: 10px solid #ff9800;
+    }
+
+    .kotak-khusus h2 {
+      color: #ef6c00;
+    }
+
+    /* Kotak footer di bawah */
+    .footer {
+      background-color: #0d47a1;
+      color: #ffffff;
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wadah">
+
+    <div class="header">
+      <h1>Halo, Aku Budi!</h1>
+      <p>Siswa kelas 8 yang suka belajar coding</p>
+    </div>
+
+    <div class="kotak">
+      <h2>Tentang Saya</h2>
+      <p>Namaku Budi, aku tinggal di Balikpapan. Aku sedang belajar membuat website supaya nanti bisa membuat aplikasi sendiri.</p>
+    </div>
+
+    <div class="kotak">
+      <h2>Hobi</h2>
+      <p>Aku suka bermain sepak bola, membaca komik, dan mencoba hal baru di komputer, terutama membuat halaman web.</p>
+    </div>
+
+    <div class="kotak kotak-khusus">
+      <h2>Cita-cita</h2>
+      <p>Aku ingin menjadi seorang programmer yang bisa membuat aplikasi bermanfaat untuk banyak orang.</p>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 Budi. Dibuat dengan HTML dan CSS.
+    </div>
+
+  </div>
+
+</body>
+</html>
