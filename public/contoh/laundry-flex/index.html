@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>BersihKu Laundry - Cucian Bersih, Wangi, Rapi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       LATIHAN DISPLAY FLEX - LANDING PAGE LAUNDRY
+       Cari tulisan "FLEX" di komentar untuk melihat
+       bagian yang memakai display: flex.
+       ========================================================= */
+
+    /* ---------- Pengaturan dasar ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    /* Wadah utama, lebarnya tetap (tidak responsive) */
+    .container {
+      width: 1100px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .judul-bagian {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .judul-bagian span {
+      color: #0ea5e9;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .judul-bagian h2 {
+      font-size: 34px;
+      margin-top: 6px;
+    }
+
+    .judul-bagian p {
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    /* ---------- Tombol ---------- */
+    .tombol {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .tombol-utama {
+      background-color: #0ea5e9;
+      color: white;
+    }
+
+    /* HOVER: tombol naik sedikit dan warnanya lebih gelap */
+    .tombol-utama:hover {
+      background-color: #0284c7;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    .tombol-garis {
+      border: 2px solid #0ea5e9;
+      color: #0ea5e9;
+    }
+
+    .tombol-garis:hover {
+      background-color: #0ea5e9;
+      color: white;
+    }
+
+    /* =========================================================
+       1. NAVBAR
+       ========================================================= */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* FLEX: logo di kiri, menu di tengah, tombol di kanan */
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0ea5e9;
+    }
+
+    .logo span {
+      color: #1e293b;
+    }
+
+    /* FLEX: menu berjajar ke samping dengan jarak (gap) */
+    .menu {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    .menu a {
+      font-weight: 500;
+      color: #475569;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.3s;
+    }
+
+    /* HOVER: warna berubah dan muncul garis bawah */
+    .menu a:hover {
+      color: #0ea5e9;
+      border-bottom: 2px solid #0ea5e9;
+    }
+
+    .navbar .tombol {
+      padding: 10px 24px;
+    }
+
+    /* =========================================================
+       2. HERO (bagian paling atas)
+       ========================================================= */
+    .hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
+      padding: 80px 0;
+    }
+
+    /* FLEX: tulisan di kiri, gambar di kanan */
+    .hero .container {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-teks {
+      flex: 1;
+    }
+
+    .hero-gambar {
+      flex: 1;
+    }
+
+    .label-kecil {
+      display: inline-block;
+      background-color: white;
+      color: #0ea5e9;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #0ea5e9;
+    }
+
+    .hero p {
+      color: #64748b;
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    /* FLEX: dua tombol berdampingan */
+    .hero-tombol {
+      display: flex;
+      gap: 15px;
+    }
+
+    .hero-gambar img {
+      height: 460px;
+      object-fit: cover;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    /* =========================================================
+       3. ANGKA-ANGKA (statistik)
+       ========================================================= */
+    .angka {
+      padding: 60px 0 0;
+    }
+
+    /* FLEX: 4 kotak angka berjajar ke samping, lebarnya sama rata */
+    .angka-wadah {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background-color: #0ea5e9;
+      color: white;
+      border-radius: 20px;
+      padding: 35px 20px;
+    }
+
+    /* flex: 1 = setiap kotak dapat lebar yang sama */
+    .angka-item {
+      flex: 1;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* kotak terakhir tidak perlu garis pemisah */
+    .angka-item:last-child {
+      border-right: none;
+    }
+
+    .angka-item h3 {
+      font-size: 36px;
+    }
+
+    .angka-item p {
+      opacity: 0.9;
+    }
+
+    /* =========================================================
+       4. LAYANAN
+       ========================================================= */
+    /* FLEX: 3 kartu berjajar */
+    .layanan-wadah {
+      display: flex;
+      gap: 30px;
+    }
+
+    .kartu-layanan {
+      flex: 1;
+      background-color: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+      transition: 0.3s;
+    }
+
+    /* HOVER: kartu terangkat */
+    .kartu-layanan:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .gambar-kartu {
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .gambar-kartu img {
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    /* HOVER: gambar membesar saat kartu disentuh mouse */
+    .kartu-layanan:hover .gambar-kartu img {
+      transform: scale(1.1);
+    }
+
+    .isi-kartu {
+      padding: 25px;
+    }
+
+    .isi-kartu h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .isi-kartu p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    /* =========================================================
+       5. CARA KERJA
+       ========================================================= */
+    .cara-kerja {
+      background-color: white;
+    }
+
+    /* FLEX: 4 langkah berjajar */
+    .langkah-wadah {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .langkah {
+      flex: 1;
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    /* HOVER: latar langkah berubah warna */
+    .langkah:hover {
+      background-color: #e0f2fe;
+    }
+
+    /* FLEX: angka di tengah lingkaran */
+    .nomor {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      background-color: #0ea5e9;
+      color: white;
+      font-size: 26px;
+      font-weight: 700;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    .langkah:hover .nomor {
+      transform: rotate(360deg);
+      background-color: #f59e0b;
+    }
+
+    .langkah h3 {
+      margin-bottom: 8px;
+    }
+
+    .langkah p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    /* =========================================================
+       6. HARGA
+       ========================================================= */
+    /* FLEX: 3 kartu harga, sejajar di bagian tengah */
+    .harga-wadah {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .kartu-harga {
+      flex: 1;
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid #e2e8f0;
+      transition: 0.3s;
+    }
+
+    /* HOVER: garis tepi berubah biru */
+    .kartu-harga:hover {
+      border-color: #0ea5e9;
+      transform: scale(1.03);
+    }
+
+    .kartu-harga h3 {
+      font-size: 20px;
+      color: #475569;
+    }
+
+    .harga {
+      font-size: 40px;
+      font-weight: 700;
+      color: #0ea5e9;
+      margin: 15px 0 5px;
+    }
+
+    .harga span {
+      font-size: 16px;
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .kartu-harga ul {
+      list-style: none;
+      margin: 25px 0 30px;
+      text-align: left;
+    }
+
+    /* FLEX: tanda centang dan tulisan sejajar */
+    .kartu-harga li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      color: #475569;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .kartu-harga li::before {
+      content: "✓";
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    /* Kartu yang paling laris dibuat beda */
+    .kartu-harga.laris {
+      background-color: #0ea5e9;
+      color: white;
+      border-color: #0ea5e9;
+      padding: 55px 30px;
+    }
+
+    .kartu-harga.laris h3,
+    .kartu-harga.laris .harga,
+    .kartu-harga.laris li {
+      color: white;
+    }
+
+    .kartu-harga.laris .harga span {
+      color: #e0f2fe;
+    }
+
+    .kartu-harga.laris li {
+      border-bottom-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .kartu-harga.laris li::before {
+      color: #fde047;
+    }
+
+    .kartu-harga.laris .tombol {
+      background-color: white;
+      color: #0ea5e9;
+    }
+
+    .kartu-harga.laris .tombol:hover {
+      background-color: #fde047;
+      color: #1e293b;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #fde047;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    /* =========================================================
+       7. KENAPA PILIH KAMI
+       ========================================================= */
+    .kenapa {
+      background-color: white;
+    }
+
+    /* FLEX: gambar di kiri, daftar alasan di kanan */
+    .kenapa .container {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .kenapa-gambar {
+      flex: 1;
+    }
+
+    .kenapa-gambar img {
+      height: 480px;
+      object-fit: cover;
+      border-radius: 30px;
+    }
+
+    .kenapa-teks {
+      flex: 1;
+    }
+
+    .kenapa-teks h2 {
+      font-size: 34px;
+      margin-bottom: 30px;
+    }
+
+    .kenapa-teks h2 span {
+      color: #0ea5e9;
+    }
+
+    /* FLEX: ikon di kiri, tulisan di kanan */
+    .alasan {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 18px;
+      border-radius: 15px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    /* HOVER: alasan bergeser ke kanan */
+    .alasan:hover {
+      background-color: #f0f9ff;
+      transform: translateX(10px);
+    }
+
+    .ikon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 55px;
+      height: 55px;
+      background-color: #e0f2fe;
+      border-radius: 15px;
+      font-size: 26px;
+    }
+
+    .alasan h3 {
+      font-size: 18px;
+    }
+
+    .alasan p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    /* =========================================================
+       8. GALERI
+       ========================================================= */
+    /* FLEX: 3 foto, foto tengah lebih lebar */
+    .galeri-wadah {
+      display: flex;
+      gap: 20px;
+      height: 300px;
+    }
+
+    .foto {
+      flex: 1;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: 0.5s;
+    }
+
+    .foto.lebar {
+      flex: 2;
+    }
+
+    .foto img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* HOVER: foto yang disentuh jadi lebih lebar */
+    .foto:hover {
+      flex: 3;
+    }
+
+    /* =========================================================
+       9. TESTIMONI
+       ========================================================= */
+    .testimoni {
+      background-color: #f0f9ff;
+    }
+
+    /* FLEX: 3 kartu testimoni */
+    .testimoni-wadah {
+      display: flex;
+      gap: 30px;
+    }
+
+    .kartu-testimoni {
+      flex: 1;
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .kartu-testimoni:hover {
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      transform: translateY(-5px);
+    }
+
+    .bintang {
+      color: #f59e0b;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .kartu-testimoni p {
+      color: #475569;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    /* FLEX: lingkaran inisial dan nama sejajar */
+    .pelanggan {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .inisial {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: #0ea5e9;
+      color: white;
+      font-weight: 700;
+    }
+
+    .pelanggan h4 {
+      font-size: 16px;
+    }
+
+    .pelanggan span {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* =========================================================
+       10. AJAKAN (CTA)
+       ========================================================= */
+    /* FLEX: tulisan di kiri, tombol di kanan */
+    .ajakan-wadah {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: white;
+      padding: 50px 60px;
+      border-radius: 30px;
+    }
+
+    .ajakan-wadah h2 {
+      font-size: 32px;
+    }
+
+    .ajakan-wadah p {
+      opacity: 0.9;
+    }
+
+    .ajakan-wadah .tombol {
+      background-color: white;
+      color: #0ea5e9;
+    }
+
+    .ajakan-wadah .tombol:hover {
+      background-color: #fde047;
+      color: #1e293b;
+      transform: scale(1.08);
+    }
+
+    /* =========================================================
+       11. FOOTER
+       ========================================================= */
+    .footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 60px 0 25px;
+    }
+
+    /* FLEX: 4 kolom footer */
+    .footer-atas {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .footer-kolom {
+      flex: 1;
+    }
+
+    .footer-kolom.besar {
+      flex: 2;
+    }
+
+    .footer-kolom h4 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .footer-kolom ul {
+      list-style: none;
+    }
+
+    .footer-kolom li {
+      margin-bottom: 8px;
+    }
+
+    .footer-kolom a {
+      transition: 0.3s;
+    }
+
+    /* HOVER: link footer berubah warna */
+    .footer-kolom a:hover {
+      color: #38bdf8;
+      padding-left: 5px;
+    }
+
+    .footer .logo {
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .footer .logo span {
+      color: white;
+    }
+
+    /* FLEX: ikon sosial media berjajar */
+    .sosmed {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .sosmed a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      background-color: #1e293b;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .sosmed a:hover {
+      background-color: #0ea5e9;
+      color: white;
+      padding-left: 0;
+    }
+
+    /* FLEX: hak cipta kiri, tulisan kanan */
+    .footer-bawah {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 25px;
+      font-size: 14px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= 1. NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">Bersih<span>Ku</span></a>
+
+      <ul class="menu">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#cara">Cara Kerja</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+      </ul>
+
+      <a href="#kontak" class="tombol tombol-utama">Pesan Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- ================= 2. HERO ================= -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-teks">
+        <span class="label-kecil">🧺 Laundry Antar Jemput</span>
+        <h1>Baju Kotor? <br>Serahkan ke <span>BersihKu!</span></h1>
+        <p>Kami cuci, keringkan, dan setrika bajumu sampai bersih dan wangi. Kamu tinggal santai di rumah, kami yang jemput dan antar.</p>
+
+        <div class="hero-tombol">
+          <a href="#kontak" class="tombol tombol-utama">Pesan Sekarang</a>
+          <a href="#harga" class="tombol tombol-garis">Lihat Harga</a>
+        </div>
+      </div>
+
+      <div class="hero-gambar">
+        <img src="https://images.unsplash.com/photo-1610678751896-8aed7ac465e5?w=900&q=80&auto=format&fit=crop" alt="Deretan mesin cuci">
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 3. ANGKA ================= -->
+  <section class="angka">
+    <div class="container">
+      <div class="angka-wadah">
+        <div class="angka-item">
+          <h3>5.000+</h3>
+          <p>Pelanggan Senang</p>
+        </div>
+        <div class="angka-item">
+          <h3>24 Jam</h3>
+          <p>Selesai Cepat</p>
+        </div>
+        <div class="angka-item">
+          <h3>10</h3>
+          <p>Mesin Cuci</p>
+        </div>
+        <div class="angka-item">
+          <h3>100%</h3>
+          <p>Bersih &amp; Wangi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. LAYANAN ================= -->
+  <section id="layanan">
+    <div class="container">
+      <div class="judul-bagian">
+        <span>LAYANAN KAMI</span>
+        <h2>Pilih Layanan yang Kamu Butuhkan</h2>
+        <p>Semua dikerjakan dengan hati-hati, supaya bajumu tetap awet.</p>
+      </div>
+
+      <div class="layanan-wadah">
+        <div class="kartu-layanan">
+          <div class="gambar-kartu">
+            <img src="https://images.unsplash.com/photo-1628843226223-989e20810393?w=700&q=80&auto=format&fit=crop" alt="Mesin cuci">
+          </div>
+          <div class="isi-kartu">
+            <h3>Cuci Kering</h3>
+            <p>Baju dicuci bersih lalu dikeringkan. Cocok untuk baju sehari-hari.</p>
+          </div>
+        </div>
+
+        <div class="kartu-layanan">
+          <div class="gambar-kartu">
+            <img src="https://images.unsplash.com/photo-1489274495757-95c7c837b101?w=700&q=80&auto=format&fit=crop" alt="Setrika di atas papan setrika">
+          </div>
+          <div class="isi-kartu">
+            <h3>Cuci Setrika</h3>
+            <p>Sudah dicuci, disetrika juga. Baju rapi dan siap langsung dipakai.</p>
+          </div>
+        </div>
+
+        <div class="kartu-layanan">
+          <div class="gambar-kartu">
+            <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=700&q=80&auto=format&fit=crop" alt="Baju tergantung rapi">
+          </div>
+          <div class="isi-kartu">
+            <h3>Setrika Saja</h3>
+            <p>Bajunya sudah bersih tapi kusut? Kami setrikakan sampai licin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CARA KERJA ================= -->
+  <section class="cara-kerja" id="cara">
+    <div class="container">
+      <div class="judul-bagian">
+        <span>CARA KERJA</span>
+        <h2>Gampang, Cuma 4 Langkah</h2>
+      </div>
+
+      <div class="langkah-wadah">
+        <div class="langkah">
+          <div class="nomor">1</div>
+          <h3>Pesan</h3>
+          <p>Hubungi kami lewat WhatsApp.</p>
+        </div>
+        <div class="langkah">
+          <div class="nomor">2</div>
+          <h3>Dijemput</h3>
+          <p>Kurir kami datang ambil bajumu.</p>
+        </div>
+        <div class="langkah">
+          <div class="nomor">3</div>
+          <h3>Dicuci</h3>
+          <p>Baju dicuci, dikeringkan, dan disetrika.</p>
+        </div>
+        <div class="langkah">
+          <div class="nomor">4</div>
+          <h3>Diantar</h3>
+          <p>Baju bersih sampai lagi di rumahmu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. HARGA ================= -->
+  <section id="harga">
+    <div class="container">
+      <div class="judul-bagian">
+        <span>DAFTAR HARGA</span>
+        <h2>Harga Ramah di Kantong</h2>
+        <p>Harga dihitung per kilogram (kg).</p>
+      </div>
+
+      <div class="harga-wadah">
+        <div class="kartu-harga">
+          <h3>Cuci Kering</h3>
+          <div class="harga">Rp6.000 <span>/kg</span></div>
+          <ul>
+            <li>Dicuci bersih</li>
+            <li>Dikeringkan</li>
+            <li>Dilipat rapi</li>
+            <li>Selesai 2 hari</li>
+          </ul>
+          <a href="#kontak" class="tombol tombol-garis">Pilih Paket</a>
+        </div>
+
+        <div class="kartu-harga laris">
+          <span class="badge">PALING LARIS</span>
+          <h3>Cuci Setrika</h3>
+          <div class="harga">Rp8.000 <span>/kg</span></div>
+          <ul>
+            <li>Dicuci bersih</li>
+            <li>Dikeringkan</li>
+            <li>Disetrika licin</li>
+            <li>Gratis antar jemput</li>
+          </ul>
+          <a href="#kontak" class="tombol">Pilih Paket</a>
+        </div>
+
+        <div class="kartu-harga">
+          <h3>Kilat 1 Hari</h3>
+          <div class="harga">Rp12.000 <span>/kg</span></div>
+          <ul>
+            <li>Cuci dan setrika</li>
+            <li>Selesai 24 jam</li>
+            <li>Pewangi pilihan</li>
+            <li>Gratis antar jemput</li>
+          </ul>
+          <a href="#kontak" class="tombol tombol-garis">Pilih Paket</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. KENAPA PILIH KAMI ================= -->
+  <section class="kenapa">
+    <div class="container">
+      <div class="kenapa-gambar">
+        <img src="https://images.unsplash.com/photo-1639739767611-cc582846849f?w=900&q=80&auto=format&fit=crop" alt="Keranjang cucian">
+      </div>
+
+      <div class="kenapa-teks">
+        <h2>Kenapa Pilih <span>BersihKu?</span></h2>
+
+        <div class="alasan">
+          <div class="ikon">🫧</div>
+          <div>
+            <h3>Sabun Aman</h3>
+            <p>Sabun lembut, aman untuk kulit anak-anak.</p>
+          </div>
+        </div>
+
+        <div class="alasan">
+          <div class="ikon">🌸</div>
+          <div>
+            <h3>Wangi Tahan Lama</h3>
+            <p>Bajumu tetap harum berhari-hari.</p>
+          </div>
+        </div>
+
+        <div class="alasan">
+          <div class="ikon">🛵</div>
+          <div>
+            <h3>Antar Jemput Gratis</h3>
+            <p>Tidak perlu keluar rumah, kami yang datang.</p>
+          </div>
+        </div>
+
+        <div class="alasan">
+          <div class="ikon">👕</div>
+          <div>
+            <h3>Tidak Tercampur</h3>
+            <p>Baju setiap pelanggan dicuci terpisah.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. GALERI ================= -->
+  <section>
+    <div class="container">
+      <div class="judul-bagian">
+        <span>GALERI</span>
+        <h2>Tempat Laundry Kami</h2>
+        <p>Arahkan mouse ke foto, lihat apa yang terjadi!</p>
+      </div>
+
+      <div class="galeri-wadah">
+        <div class="foto">
+          <img src="https://images.unsplash.com/photo-1648627667032-d02d79b28066?w=800&q=80&auto=format&fit=crop" alt="Deretan mesin cuci">
+        </div>
+        <div class="foto lebar">
+          <img src="https://images.unsplash.com/photo-1610678751896-8aed7ac465e5?w=1000&q=80&auto=format&fit=crop" alt="Mesin cuci di laundry">
+        </div>
+        <div class="foto">
+          <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?w=800&q=80&auto=format&fit=crop" alt="Baju bersih tergantung">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9. TESTIMONI ================= -->
+  <section class="testimoni" id="testimoni">
+    <div class="container">
+      <div class="judul-bagian">
+        <span>TESTIMONI</span>
+        <h2>Kata Pelanggan Kami</h2>
+      </div>
+
+      <div class="testimoni-wadah">
+        <div class="kartu-testimoni">
+          <div class="bintang">★★★★★</div>
+          <p>"Bajunya wangi banget dan rapi. Kurirnya juga ramah!"</p>
+          <div class="pelanggan">
+            <div class="inisial">R</div>
+            <div>
+              <h4>Rina</h4>
+              <span>Ibu Rumah Tangga</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kartu-testimoni">
+          <div class="bintang">★★★★★</div>
+          <p>"Paket kilat sangat membantu. Pagi kirim, besok sudah beres."</p>
+          <div class="pelanggan">
+            <div class="inisial">D</div>
+            <div>
+              <h4>Dimas</h4>
+              <span>Mahasiswa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kartu-testimoni">
+          <div class="bintang">★★★★★</div>
+          <p>"Harganya murah, hasilnya bersih. Langganan terus di sini."</p>
+          <div class="pelanggan">
+            <div class="inisial">A</div>
+            <div>
+              <h4>Andi</h4>
+              <span>Karyawan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10. AJAKAN ================= -->
+  <section id="kontak">
+    <div class="container">
+      <div class="ajakan-wadah">
+        <div>
+          <h2>Siap Punya Baju Bersih?</h2>
+          <p>Pesan sekarang, kurir kami siap menjemput hari ini juga.</p>
+        </div>
+        <a href="#" class="tombol">Chat WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 11. FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-atas">
+        <div class="footer-kolom besar">
+          <a href="#" class="logo">Bersih<span>Ku</span></a>
+          <p>Laundry antar jemput yang bersih, wangi, dan rapi. Bajumu aman bersama kami.</p>
+          <div class="sosmed">
+            <a href="#">IG</a>
+            <a href="#">FB</a>
+            <a href="#">TT</a>
+          </div>
+        </div>
+
+        <div class="footer-kolom">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="#">Cuci Kering</a></li>
+            <li><a href="#">Cuci Setrika</a></li>
+            <li><a href="#">Setrika Saja</a></li>
+            <li><a href="#">Kilat 1 Hari</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-kolom">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#cara">Cara Kerja</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-kolom">
+          <h4>Jam Buka</h4>
+          <ul>
+            <li>Senin - Jumat</li>
+            <li>07.00 - 21.00</li>
+            <li>Sabtu - Minggu</li>
+            <li>08.00 - 18.00</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bawah">
+        <p>© 2026 BersihKu Laundry</p>
+        <p>Dibuat dengan HTML &amp; CSS Flexbox</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
