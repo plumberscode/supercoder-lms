@@ -26,7 +26,7 @@ interface CssChallenge {
 interface Props {
   challenge: CssChallenge;
   existingSubmission?: { score: number; data: any; attempts_reset_at?: string | null } | null;
-  /** Materi berikutnya di modul ini; null jika ini materi terakhir modul. */
+  /** Materi berikutnya di mata pelajaran ini; null jika ini materi terakhir. */
   nextLessonId?: string | null;
 }
 

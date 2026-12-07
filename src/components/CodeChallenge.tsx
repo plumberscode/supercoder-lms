@@ -37,7 +37,7 @@ interface Props {
   challenge: CodingChallenge;
   testCases: TestCase[];
   existingSubmission?: { score: number; data: any } | null;
-  /** Materi berikutnya di modul ini; null jika ini materi terakhir modul. */
+  /** Materi berikutnya di mata pelajaran ini; null jika ini materi terakhir. */
   nextLessonId?: string | null;
 }
 

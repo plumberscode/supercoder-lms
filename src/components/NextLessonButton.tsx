@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-// Tombol ke materi berikutnya di modul yang sama, tampil di panel "Selamat!"
-// setelah soal selesai. Tidak dirender jika soal ini materi terakhir modul.
+// Tombol ke materi berikutnya (bisa di modul berikutnya), tampil di panel "Selamat!"
+// setelah soal selesai. Tidak dirender jika soal ini materi terakhir mata pelajaran.
 export default function NextLessonButton({ lessonId }: { lessonId: string }) {
   return (
     <Link

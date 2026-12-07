@@ -142,21 +142,29 @@ export default async function LessonPage({
       : null;
   };
 
-  // Materi berikutnya di modul yang sama (untuk tombol "Next" setelah soal selesai).
-  // Kosong jika ini materi terakhir modul.
+  // Materi berikutnya (untuk tombol "Next" setelah soal selesai), dengan urutan yang
+  // sama seperti daftar di halaman mata pelajaran: modul yang bisa diakses siswa
+  // diurutkan, lalu materi di tiap modul. Materi terakhir sebuah modul berlanjut ke
+  // materi pertama modul berikutnya. Dicari berdasarkan posisi, bukan order_index >
+  // order_index sekarang, agar materi dengan order_index sama tidak terlewat.
+  // Kosong jika ini materi terakhir mata pelajaran.
   const fetchNextLessonId = async () => {
     if (!["code", "css-challenge", "web-challenge"].includes(lesson.type)) {
       return null;
     }
-    const { data } = await supabase
-      .from("lessons")
-      .select("id")
-      .eq("module_id", (lesson.module_id as any).id)
-      .gt("order_index", lesson.order_index)
-      .order("order_index", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-    return (data?.id as string | undefined) ?? null;
+    const { data: modules } = await supabase
+      .from("modules")
+      .select("order_index, programs, lessons(id, order_index)")
+      .eq("subject_id", (lesson.module_id as any).subject_id);
+    const ordered = (modules ?? [])
+      .filter((m: any) => canAccessModule(viewer, m.programs))
+      .sort((a: any, b: any) => a.order_index - b.order_index)
+      .flatMap((m: any) =>
+        [...(m.lessons ?? [])].sort((a: any, b: any) => a.order_index - b.order_index),
+      );
+    const position = ordered.findIndex((l: any) => l.id === lesson.id);
+    if (position === -1) return null;
+    return (ordered[position + 1]?.id as string | undefined) ?? null;
   };
 
   // Semua pengambilan di bawah tidak saling bergantung, jadi dijalankan bersamaan.
