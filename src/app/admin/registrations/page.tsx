@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Outfit } from "next/font/google";
+import { outfit } from "@/app/fonts";
 import { createClient } from "@/utils/supabase/server";
 import { deleteRegistration } from "./actions";
 import StatusSelect from "./StatusSelect";
@@ -18,8 +18,6 @@ import { PROMO_VOUCHER_CODE } from "@/lib/promo";
 import { buildWaLink } from "@/lib/whatsapp";
 import { formatRupiah } from "@/lib/pricing";
 import styles from "./registrations.module.css";
-
-const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 
 const STATUSES = [
   { key: "pending", label: "Menunggu", pill: styles.pillPending },
