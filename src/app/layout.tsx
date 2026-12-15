@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Inter, Poppins } from "next/font/google";
+import { inter, poppins } from "./fonts";
 import "./globals.css";
 import { ToastProvider } from "@/components/ToastProvider";
 import NavigationProgress from "@/components/skeleton/NavigationProgress";
 import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION } from "@/lib/site";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-poppins",
-});
 
 const siteUrl = SITE_URL;
 
