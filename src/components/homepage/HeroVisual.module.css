@@ -1,48 +1,49 @@
-/* Semua ukuran diturunkan dari lebar arch (--aw). Angka di calc() adalah ukuran
-   desain pada arch 450×560px; --u = 1px desain pada skala saat ini. */
+/* Semua ukuran diturunkan dari lebar foto (--aw). Angka di calc() adalah ukuran
+   desain pada foto 558×878px; --u = 1px desain pada skala saat ini. */
 .stage {
-  --aw: min(78vw, 360px);
-  --u: calc(var(--aw) / 450);
+  --aw: min(62vw, 300px);
+  --u: calc(var(--aw) / 558);
   position: relative;
   flex-shrink: 0;
   width: var(--aw);
-  height: calc(var(--u) * 560);
-  /* ruang untuk kepala yang keluar dari atas arch */
-  margin-top: calc(var(--u) * 60);
+  height: calc(var(--u) * 878);
+  /* ruang untuk bingkai oranye yang bergeser ke kanan-bawah */
+  margin-right: calc(var(--u) * 28);
+  margin-bottom: calc(var(--u) * 28);
+}
+
+@media (min-width: 640px) {
+  .stage {
+    --aw: 320px;
+  }
 }
 
 @media (min-width: 1024px) {
   .stage {
-    /* 400×500 di desktop agar tombol CTA hero tetap di layar pertama (mis. 1366×650) */
-    --aw: min(400px, 31.25vw);
-    /* kartu medali menjorok ke kiri: geser arch agar kartu tidak menabrak kolom teks.
-       -40px: kartu boleh masuk ke celah antar kolom (gap-12 = 48px) supaya kartu nama
-       di kanan tetap muat di dalam viewport. */
-    margin-left: calc(var(--u) * 138 - 40px);
+    /* ±535px tinggi agar tombol CTA hero tetap di layar pertama (mis. 1366×650) */
+    --aw: min(340px, 26.5vw);
+    /* kartu "Finalis" menjorok ke kiri: geser foto agar kartu tidak menabrak kolom teks */
+    margin-left: calc(var(--u) * 101 - 40px);
   }
 }
 
-.arch {
+/* Bingkai oranye di belakang foto, bergeser ke kanan-bawah */
+.frame {
   position: absolute;
   inset: 0;
-  border-radius: calc(var(--aw) / 2) calc(var(--aw) / 2) calc(var(--u) * 28) calc(var(--u) * 28);
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1.4px),
-    linear-gradient(180deg, #fb923c 0%, #ea463c 100%);
-  background-size:
-    22px 22px,
-    100% 100%;
-  animation: arch-in 0.35s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  transform: translate(calc(var(--u) * 28), calc(var(--u) * 28));
+  border-radius: calc(var(--u) * 40);
+  background: linear-gradient(160deg, #f97316 0%, #ea463c 100%);
+  animation: fade-in 0.35s cubic-bezier(0.215, 0.61, 0.355, 1) both;
 }
 
 .photo {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: calc(var(--u) * 620);
-  width: calc(var(--u) * 620 * 587 / 910);
-  transform: translateX(-50%);
-  filter: drop-shadow(14px 10px 18px rgba(120, 30, 10, 0.3));
+  inset: 0;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 40);
+  background: #786e64;
+  box-shadow: 0 10px 30px rgba(120, 30, 10, 0.18);
   /* hanya transform (tanpa opacity) supaya foto tetap dihitung sebagai LCP sejak awal */
   animation: photo-in 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) both;
 }
@@ -60,22 +61,21 @@
   animation: card-in 0.35s cubic-bezier(0.215, 0.61, 0.355, 1) both;
 }
 
-.medal {
+.award {
   top: 44%;
-  left: -12px;
-  width: calc(var(--aw) * 0.66);
+  left: -40px;
+  width: calc(var(--aw) * 0.82);
   animation-delay: 0.15s;
 }
 
 .name {
-  bottom: 7%;
-  right: -12px;
-  width: calc(var(--aw) * 0.6);
+  bottom: 4%;
+  right: -44px;
+  width: calc(var(--aw) * 0.72);
   animation-delay: 0.25s;
 }
 
-/* Kartu nama: 3 baris bertumpuk dengan jarak antarbaris yang lega.
-   Dua kelas agar menang dari gap .card di media query. */
+/* Kartu nama: 3 baris bertumpuk. Dua kelas agar menang dari gap .card di media query. */
 .card.name {
   flex-direction: column;
   align-items: flex-start;
@@ -85,15 +85,15 @@
   line-height: 1.45;
 }
 
-.medalIcon {
+.awardIcon {
   display: grid;
   place-items: center;
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  border-radius: 9999px;
-  background: #f6e7d8;
-  color: #cd7f32;
+  border-radius: 10px;
+  background: #fff1e6;
+  color: #ea580c;
 }
 
 .title {
@@ -115,25 +115,26 @@
   color: #ea580c;
 }
 
-/* Tablet & desktop: posisi kartu sesuai komposisi desain, ikut skala arch */
+/* Tablet & desktop: posisi kartu sesuai komposisi desain, ikut skala foto */
 @media (min-width: 640px) {
   .card {
     gap: 14px;
     padding: 16px;
   }
-  .medal {
-    top: calc(var(--u) * 56);
-    left: calc(var(--u) * -138);
-    width: calc(var(--u) * 300);
+  .award {
+    top: calc(var(--u) * 360);
+    left: calc(var(--u) * -101);
+    width: calc(var(--u) * 430);
   }
   .name {
-    bottom: calc(var(--u) * 58);
-    right: calc(var(--u) * -100);
-    width: calc(var(--u) * 250);
+    bottom: calc(var(--u) * 6);
+    right: calc(var(--u) * -130);
+    width: calc(var(--u) * 330);
   }
-  .medalIcon {
+  .awardIcon {
     width: 44px;
     height: 44px;
+    border-radius: 12px;
   }
   .title {
     font-size: 15px;
@@ -144,33 +145,22 @@
   }
 }
 
-/* Desktop lebar: tepi kanan kartu medali tetap (aman dari wajah), lebar mengikuti isi
-   agar "International Coding Olympiad 2026" muat satu baris. Kartu melebar ke kiri. */
-@media (min-width: 1280px) {
-  .medal {
-    left: auto;
-    right: calc(100% - var(--u) * 162);
-    width: max-content;
-  }
-}
-
-@keyframes arch-in {
+@keyframes fade-in {
   from {
     opacity: 0.01;
-    transform: scale(0.96);
+    transform: translate(calc(var(--u) * 28), calc(var(--u) * 28)) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 @keyframes photo-in {
   from {
-    transform: translateX(-50%) translateY(18px);
+    transform: translateY(18px);
   }
   to {
-    transform: translateX(-50%);
+    transform: none;
   }
 }
 
@@ -186,7 +176,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch,
+  .frame,
   .photo,
   .card {
     animation: none;
