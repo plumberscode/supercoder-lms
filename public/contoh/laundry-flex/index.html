@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BersihKu Laundry - Cucian Bersih, Wangi, Rapi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,10 +38,12 @@
       width: 100%;
     }
 
-    /* Wadah utama, lebarnya tetap (tidak responsive) */
+    /* Wadah utama: paling lebar 1100px, di layar kecil ikut lebar layar */
     .container {
-      width: 1100px;
+      width: 100%;
+      max-width: 1140px; /* 1100px isi + 2 x 20px padding */
       margin: 0 auto;
+      padding: 0 20px;
     }
 
     section {
@@ -556,7 +559,7 @@
     /* =========================================================
        8. GALERI
        ========================================================= */
-    /* FLEX: 3 foto, foto tengah lebih lebar */
+    /* FLEX: 3 foto berjajar, foto tengah 2x lebih lebar */
     .galeri-wadah {
       display: flex;
       gap: 20px;
@@ -567,7 +570,6 @@
       flex: 1;
       border-radius: 20px;
       overflow: hidden;
-      transition: 0.5s;
     }
 
     .foto.lebar {
@@ -577,11 +579,6 @@
     .foto img {
       height: 100%;
       object-fit: cover;
-    }
-
-    /* HOVER: foto yang disentuh jadi lebih lebar */
-    .foto:hover {
-      flex: 3;
     }
 
     /* =========================================================
@@ -774,6 +771,190 @@
       padding-top: 25px;
       font-size: 14px;
       color: #64748b;
+    }
+
+    /* =========================================================
+       12. RESPONSIVE
+       Di layar yang lebih kecil, isi yang tadinya berjajar
+       ke samping kita susun ke bawah dengan flex-direction
+       atau kita bungkus ke baris baru dengan flex-wrap.
+       ========================================================= */
+
+    /* ---------- Tablet (lebar layar 992px ke bawah) ---------- */
+    @media (max-width: 992px) {
+      section {
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      /* FLEX: tulisan di atas, gambar di bawah */
+      .hero .container,
+      .kenapa .container {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .hero-gambar,
+      .kenapa-gambar {
+        width: 100%;
+      }
+
+      .hero-gambar img,
+      .kenapa-gambar img {
+        height: 360px;
+      }
+
+      /* FLEX: 4 kotak angka jadi 2 baris x 2 kotak */
+      .angka-wadah {
+        flex-wrap: wrap;
+        row-gap: 25px;
+      }
+
+      .angka-item {
+        flex: 1 1 50%;
+      }
+
+      .angka-item:nth-child(2) {
+        border-right: none;
+      }
+
+      /* FLEX: 4 langkah jadi 2 baris x 2 langkah */
+      .langkah-wadah {
+        flex-wrap: wrap;
+      }
+
+      .langkah {
+        flex: 1 1 40%;
+      }
+
+      /* FLEX: 4 kolom footer jadi 2 baris */
+      .footer-atas {
+        flex-wrap: wrap;
+      }
+
+      .footer-kolom.besar {
+        flex: 1 1 100%;
+      }
+    }
+
+    /* ---------- HP (lebar layar 768px ke bawah) ---------- */
+    @media (max-width: 768px) {
+      section {
+        padding: 50px 0;
+      }
+
+      .judul-bagian {
+        margin-bottom: 35px;
+      }
+
+      .judul-bagian h2,
+      .kenapa-teks h2 {
+        font-size: 28px;
+      }
+
+      /* Menu disembunyikan, cukup logo dan tombol pesan */
+      .menu {
+        display: none;
+      }
+
+      .navbar .container {
+        height: 65px;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero-gambar img,
+      .kenapa-gambar img {
+        height: 260px;
+      }
+
+      /* FLEX: semua kartu yang berjajar disusun ke bawah */
+      .layanan-wadah,
+      .harga-wadah,
+      .testimoni-wadah,
+      .galeri-wadah {
+        flex-direction: column;
+      }
+
+      /* Kartu harga dibuat sama lebar saat disusun ke bawah */
+      .harga-wadah {
+        align-items: stretch;
+      }
+
+      .kartu-harga.laris {
+        padding: 40px 30px;
+      }
+
+      /* Galeri: tinggi diatur per foto, bukan per wadah */
+      .galeri-wadah {
+        height: auto;
+      }
+
+      .foto,
+      .foto.lebar {
+        height: 220px;
+      }
+
+      /* FLEX: tulisan di atas, tombol di bawah */
+      .ajakan-wadah {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+        padding: 40px 25px;
+      }
+
+      .ajakan-wadah h2 {
+        font-size: 26px;
+      }
+
+      .footer-kolom {
+        flex: 1 1 40%;
+      }
+
+      .footer-bawah {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+      }
+    }
+
+    /* ---------- HP kecil (lebar layar 480px ke bawah) ---------- */
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      /* FLEX: dua tombol hero disusun ke bawah */
+      .hero-tombol {
+        flex-direction: column;
+      }
+
+      .hero-tombol .tombol {
+        text-align: center;
+      }
+
+      .navbar .tombol {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      .angka-item h3 {
+        font-size: 28px;
+      }
+
+      /* FLEX: langkah jadi satu kolom */
+      .langkah {
+        flex: 1 1 100%;
+      }
     }
   </style>
 </head>
@@ -1017,7 +1198,7 @@
       <div class="judul-bagian">
         <span>GALERI</span>
         <h2>Tempat Laundry Kami</h2>
-        <p>Arahkan mouse ke foto, lihat apa yang terjadi!</p>
+        <p>Bersih, terang, dan nyaman untuk mencuci pakaianmu.</p>
       </div>
 
       <div class="galeri-wadah">
