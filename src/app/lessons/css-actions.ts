@@ -70,7 +70,7 @@ export async function submitCssSolution(params: {
 ## Soal
 ${descriptionToPlainText(challenge.description)}
 
-## Referensi Jawaban CSS (dari guru)
+## Contoh Jawaban CSS dari Guru (hanya acuan, tidak harus sama)
 \`\`\`css
 ${challenge.reference_css}
 \`\`\`
@@ -86,13 +86,14 @@ ${challenge.starter_html}
 \`\`\`
 
 ## Instruksi Penilaian
-1. Bandingkan CSS siswa dengan referensi jawaban guru
-2. Fokus pada apakah CSS siswa MENGHASILKAN VISUAL YANG SAMA, bukan kode identik
-3. Properti CSS berbeda tapi efek serupa bisa diterima (misal: flex vs inline-block untuk layout sejajar)
-4. Berikan skor 0-100:
-   - 90-100: Sempurna atau hampir sempurna
-   - 70-89: Sebagian besar benar, ada minor issue  
-   - 50-69: Konsep dasar benar tapi ada error signifikan
+1. Contoh jawaban guru HANYA acuan untuk memahami maksud soal. CSS siswa TIDAK perlu sama dengan contoh, baik kodenya maupun tampilannya.
+2. Nilai berdasarkan dua hal: (a) apakah syarat di deskripsi soal terpenuhi, termasuk teknik yang diminta (mis. display flex), dan (b) apakah tampilan yang dihasilkan pada HTML template rapi: elemen sejajar, jarak konsisten, teks mudah dibaca, tidak ada yang bertumpuk atau keluar layar.
+3. Warna, ukuran, dan gaya desain yang berbeda dari contoh TIDAK mengurangi nilai. Properti CSS berbeda dengan hasil yang rapi juga diterima.
+4. Kurangi nilai HANYA jika syarat soal tidak dikerjakan, tampilan berantakan, ada bagian penting yang tidak diberi gaya, atau ada error CSS.
+5. Berikan skor 0-100:
+   - 90-100: Syarat soal terpenuhi dan tampilannya rapi (boleh berbeda dari contoh guru)
+   - 70-89: Sebagian besar syarat terpenuhi, ada sedikit bagian yang kurang rapi
+   - 50-69: Konsep dasar benar tapi ada syarat yang belum dikerjakan atau tampilan cukup berantakan
    - 0-49: Jawaban salah atau sangat tidak lengkap
 
 Balas HANYA dengan JSON valid:

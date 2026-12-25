@@ -114,7 +114,7 @@ ${params.js}
 ${
   includeHtml
     ? `
-## Referensi Jawaban HTML (dari guru)
+## Contoh Jawaban HTML dari Guru (hanya acuan, tidak harus sama)
 \`\`\`html
 ${challenge.reference_html}
 \`\`\`
@@ -123,7 +123,7 @@ ${challenge.reference_html}
 }${
   includeCss
     ? `
-## Referensi Jawaban CSS (dari guru)
+## Contoh Jawaban CSS dari Guru (hanya acuan, tidak harus sama)
 \`\`\`css
 ${challenge.reference_css}
 \`\`\`
@@ -132,7 +132,7 @@ ${challenge.reference_css}
 }${
   includeJs
     ? `
-## Referensi Jawaban JavaScript (dari guru)
+## Contoh Jawaban JavaScript dari Guru (hanya acuan, tidak harus sama)
 \`\`\`javascript
 ${challenge.reference_js}
 \`\`\`
@@ -141,11 +141,13 @@ ${challenge.reference_js}
 }
 ## Instruksi Penilaian
 1. HANYA nilai bagian yang sesuai mode soal (${mode}). Jangan kurangi nilai karena CSS/JS tidak ada jika mode tidak memintanya.
-2. Bandingkan jawaban siswa dengan referensi guru dari sisi hasil visual dan/atau fungsional, bukan kesamaan kode literal.
-${includeHtml ? "3. Untuk HTML: struktur elemen dan semantik yang relevan dengan soal.\n" : ""}${includeCss ? "4. Untuk CSS: fokus pada apakah CSS MENGHASILKAN VISUAL YANG SAMA, bukan kode identik.\n" : ""}${includeJs ? (mode === "js" ? "5. Untuk JavaScript: periksa apakah logika benar dan output (mis. console.log) sesuai soal. Soal ini tanpa HTML/CSS; jangan kurangi nilai karena itu.\n" : "5. Untuk JavaScript: periksa apakah logika benar dan interaksi berjalan sesuai soal.\n") : ""}6. Berikan skor 0-100:
-   - 90-100: Sempurna atau hampir sempurna
-   - 70-89: Sebagian besar benar, ada minor issue
-   - 50-69: Konsep dasar benar tapi ada error signifikan
+2. Contoh jawaban guru HANYA acuan untuk memahami maksud soal. Jawaban siswa TIDAK perlu sama dengan contoh, baik kodenya maupun tampilannya.
+3. Nilai berdasarkan dua hal: (a) apakah syarat di deskripsi soal terpenuhi, dan (b) apakah hasilnya rapi dan berjalan dengan baik.
+${includeHtml ? "   - HTML: struktur elemen lengkap dan masuk akal untuk soal.\n" : ""}${includeCss ? "   - CSS: tampilan rapi (elemen sejajar, jarak konsisten, teks mudah dibaca, tidak ada yang bertumpuk atau keluar layar) dan teknik yang diminta soal dipakai (mis. display flex). Warna, teks, gambar, ukuran, dan gaya desain yang berbeda dari contoh TIDAK mengurangi nilai.\n" : ""}${includeJs ? (mode === "js" ? "   - JavaScript: logika benar dan output (mis. console.log) sesuai soal. Soal ini tanpa HTML/CSS; jangan kurangi nilai karena itu.\n" : "   - JavaScript: logika benar dan interaksi berjalan sesuai soal.\n") : ""}4. Kurangi nilai HANYA jika syarat soal tidak dikerjakan, tampilan berantakan, ada bagian penting yang hilang, atau ada error.
+5. Berikan skor 0-100:
+   - 90-100: Syarat soal terpenuhi dan hasilnya rapi (boleh berbeda dari contoh guru)
+   - 70-89: Sebagian besar syarat terpenuhi, ada sedikit bagian yang kurang rapi
+   - 50-69: Konsep dasar benar tapi ada syarat yang belum dikerjakan atau tampilan cukup berantakan
    - 0-49: Jawaban salah atau sangat tidak lengkap
 
 Balas HANYA dengan JSON valid:
