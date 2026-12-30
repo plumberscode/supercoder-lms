@@ -119,6 +119,32 @@ describe("summarizeStudents", () => {
   });
 });
 
+describe("akun admin dan guru", () => {
+  const admin = { ...student("adm", "teaser"), role: "admin" };
+  const submissions = [
+    sub("adm", "l1", "code", 90, daysAgo(20)),
+    sub("adm", "l4", "web", 30, daysAgo(20)),
+  ];
+
+  it("counts every module regardless of program and never flags attention", () => {
+    const [row, unused] = summarizeStudents({
+      ...catalog,
+      now: NOW,
+      students: [admin, { ...student("guru", "teaser"), role: "teacher" }],
+      submissions,
+    });
+    expect(row).toMatchObject({ role: "admin", total: 4, done: 1, pct: 25, attention: null });
+    expect(unused).toMatchObject({ role: "teacher", total: 4, attention: null });
+  });
+
+  it("shows all lessons in the profile", () => {
+    const p = buildStudentProfile({ ...catalog, now: NOW, role: "admin", program: "teaser", submissions });
+    expect(p.total).toBe(4);
+    expect(p.done).toBe(1);
+    expect(p.subjects.map((s) => s.id).sort()).toEqual(["s1", "s2"]);
+  });
+});
+
 describe("buildStudentProfile", () => {
   const profile = buildStudentProfile({
     ...catalog,

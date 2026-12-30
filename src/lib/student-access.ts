@@ -21,6 +21,13 @@ export function isStaff(role: string | null | undefined) {
   return role === "admin" || role === "teacher";
 }
 
+/** Label akun di Buku Nilai: peran untuk admin/guru, program untuk siswa. */
+export function accountLabel(role: string | null | undefined, program: string | null | undefined) {
+  if (role === "admin") return "Admin";
+  if (role === "teacher") return "Guru";
+  return PROGRAMS.find((p) => p.value === program)?.label ?? program ?? "";
+}
+
 // Sebelum migration_program_access.sql dijalankan, kolom program/programs belum ada;
 // saat itu semua siswa dan modul adalah Supercoder.
 const DEFAULT_PROGRAM: Program = "supercoder";

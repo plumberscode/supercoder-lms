@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Search } from "lucide-react";
-import { PROGRAMS } from "@/lib/student-access";
+import { PROGRAMS, accountLabel, isStaff } from "@/lib/student-access";
 import {
   INACTIVE_DAYS,
   formatWita,
@@ -21,9 +21,20 @@ type Sort = { key: SortKey; dir: 1 | -1 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_SORT: Sort = { key: "active", dir: -1 };
-const PROGRAM_OPTIONS = [{ value: "", label: "Semua Program" }].concat(
-  PROGRAMS.filter((p) => p.value !== "teaser"),
-);
+// Satu deret filter akun: semua, siswa (semua program atau per program), dan admin/guru.
+const STAFF_FILTER = "staf";
+const GROUP_OPTIONS: { value: string; label: string }[] = [
+  { value: "", label: "Semua Akun" },
+  { value: "siswa", label: "Semua Siswa" },
+  ...PROGRAMS.filter((p) => p.value !== "teaser"),
+  { value: STAFF_FILTER, label: "Admin & Guru" },
+];
+
+function inGroup(row: GradebookRow, group: string) {
+  if (!group) return true;
+  if (group === STAFF_FILTER) return isStaff(row.role);
+  return !isStaff(row.role) && (group === "siswa" || row.program === group);
+}
 
 function parseSort(value: string): Sort {
   const [key, dir] = value.split(":");
@@ -72,7 +83,7 @@ export default function StudentTable({
   const searchRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState(initial.q);
   const [program, setProgram] = useState(
-    PROGRAM_OPTIONS.some((p) => p.value === initial.program) ? initial.program : "",
+    GROUP_OPTIONS.some((p) => p.value === initial.program) ? initial.program : "",
   );
   const [status, setStatus] = useState<Status>(
     (["all", "active", "inactive", "attention"] as const).find((s) => s === initial.status) ?? "all",
@@ -111,7 +122,9 @@ export default function StudentTable({
   const isActive = (r: GradebookRow) =>
     !!r.lastActivityAt && Date.parse(r.lastActivityAt) >= inactiveSince;
 
-  const byProgram = rows.filter((r) => !program || r.program === program);
+  const byProgram = rows.filter((r) => inGroup(r, program));
+  // Ringkasan kelas hanya dari siswa, supaya percobaan admin/guru tidak ikut terhitung.
+  const students = byProgram.filter((r) => !isStaff(r.role));
   const counts: Record<Status, number> = {
     all: byProgram.length,
     active: byProgram.filter(isActive).length,
@@ -142,10 +155,10 @@ export default function StudentTable({
       return cmp * sort.dir || a.name.localeCompare(b.name);
     });
 
-  const avgNow = average(byProgram.map((r) => r.avg30));
-  const avgPrev = average(byProgram.map((r) => r.avgPrev30));
+  const avgNow = average(students.map((r) => r.avg30));
+  const avgPrev = average(students.map((r) => r.avgPrev30));
   const avgDelta = avgNow !== null && avgPrev !== null ? avgNow - avgPrev : null;
-  const passedThisWeek = byProgram.reduce((n, r) => n + r.passedThisWeek, 0);
+  const passedThisWeek = students.reduce((n, r) => n + r.passedThisWeek, 0);
 
   const toggleStatus = (s: Status) => setStatus((cur) => (cur === s ? "all" : s));
   const sortBy = (key: SortKey) =>
@@ -170,11 +183,12 @@ export default function StudentTable({
         <div>
           <h1 className={styles.title}>Buku Nilai</h1>
           <p className={styles.subtitle}>
-            Perkembangan semua siswa dalam satu layar. Klik baris siswa untuk melihat detail lengkap.
+            Perkembangan semua siswa dalam satu layar, termasuk akun admin dan guru. Klik baris akun untuk
+            melihat detail lengkap.
           </p>
         </div>
         <div className={styles.chips}>
-          {PROGRAM_OPTIONS.map((p) => (
+          {GROUP_OPTIONS.map((p) => (
             <button
               key={p.value || "all"}
               type="button"
@@ -188,60 +202,62 @@ export default function StudentTable({
         </div>
       </div>
 
-      <div className={styles.kpis}>
-        <button
-          type="button"
-          aria-pressed={status === "active"}
-          className={`${styles.kpi} ${status === "active" ? styles.kpiOn : ""}`}
-          onClick={() => toggleStatus("active")}
-        >
-          <span className={styles.kpiLabel}>Aktif {INACTIVE_DAYS} hari terakhir</span>
-          <span className={styles.kpiValue}>
-            <span className={styles.kpiNumber}>{counts.active}</span>
-            <span className={styles.kpiSuffix}>/ {counts.all} siswa</span>
-          </span>
-          <span className={styles.kpiHint}>Mengerjakan minimal 1 materi</span>
-        </button>
-        <div className={styles.kpi}>
-          <span className={styles.kpiLabel}>Rata-rata nilai 30 hari</span>
-          <span className={styles.kpiValue}>
-            <span className={styles.kpiNumber}>{avgNow ?? "–"}</span>
-            <span className={styles.kpiSuffix}>dari 100</span>
-          </span>
-          <span className={styles.kpiHint}>
-            {avgDelta === null
-              ? "Belum ada pembanding 30 hari sebelumnya"
-              : avgDelta === 0
-                ? "Sama dengan 30 hari sebelumnya"
-                : `${avgDelta > 0 ? "↑" : "↓"} ${Math.abs(avgDelta)} poin dibanding 30 hari sebelumnya`}
-          </span>
+      {program !== STAFF_FILTER && (
+        <div className={styles.kpis}>
+          <button
+            type="button"
+            aria-pressed={status === "active"}
+            className={`${styles.kpi} ${status === "active" ? styles.kpiOn : ""}`}
+            onClick={() => toggleStatus("active")}
+          >
+            <span className={styles.kpiLabel}>Aktif {INACTIVE_DAYS} hari terakhir</span>
+            <span className={styles.kpiValue}>
+              <span className={styles.kpiNumber}>{students.filter(isActive).length}</span>
+              <span className={styles.kpiSuffix}>/ {students.length} siswa</span>
+            </span>
+            <span className={styles.kpiHint}>Mengerjakan minimal 1 materi</span>
+          </button>
+          <div className={styles.kpi}>
+            <span className={styles.kpiLabel}>Rata-rata nilai 30 hari</span>
+            <span className={styles.kpiValue}>
+              <span className={styles.kpiNumber}>{avgNow ?? "–"}</span>
+              <span className={styles.kpiSuffix}>dari 100</span>
+            </span>
+            <span className={styles.kpiHint}>
+              {avgDelta === null
+                ? "Belum ada pembanding 30 hari sebelumnya"
+                : avgDelta === 0
+                  ? "Sama dengan 30 hari sebelumnya"
+                  : `${avgDelta > 0 ? "↑" : "↓"} ${Math.abs(avgDelta)} poin dibanding 30 hari sebelumnya`}
+            </span>
+          </div>
+          <div className={styles.kpi}>
+            <span className={styles.kpiLabel}>Materi lulus 7 hari</span>
+            <span className={styles.kpiValue}>
+              <span className={styles.kpiNumber}>{passedThisWeek}</span>
+              <span className={styles.kpiSuffix}>materi</span>
+            </span>
+            <span className={styles.kpiHint}>Pertama kali mencapai nilai ≥ 70</span>
+          </div>
+          <button
+            type="button"
+            aria-pressed={status === "attention"}
+            className={`${styles.kpi} ${status === "attention" ? styles.kpiOn : ""}`}
+            onClick={() => toggleStatus("attention")}
+          >
+            <span className={styles.kpiLabel}>Perlu perhatian</span>
+            <span className={styles.kpiValue}>
+              <span className={`${styles.kpiNumber} ${styles.kpiWarn}`}>{counts.attention}</span>
+              <span className={styles.kpiSuffix}>siswa</span>
+            </span>
+            <span className={styles.kpiHint}>Tidak aktif, nilai rendah, atau banyak yang belum lulus</span>
+          </button>
         </div>
-        <div className={styles.kpi}>
-          <span className={styles.kpiLabel}>Materi lulus 7 hari</span>
-          <span className={styles.kpiValue}>
-            <span className={styles.kpiNumber}>{passedThisWeek}</span>
-            <span className={styles.kpiSuffix}>materi</span>
-          </span>
-          <span className={styles.kpiHint}>Pertama kali mencapai nilai ≥ 70</span>
-        </div>
-        <button
-          type="button"
-          aria-pressed={status === "attention"}
-          className={`${styles.kpi} ${status === "attention" ? styles.kpiOn : ""}`}
-          onClick={() => toggleStatus("attention")}
-        >
-          <span className={styles.kpiLabel}>Perlu perhatian</span>
-          <span className={styles.kpiValue}>
-            <span className={`${styles.kpiNumber} ${styles.kpiWarn}`}>{counts.attention}</span>
-            <span className={styles.kpiSuffix}>siswa</span>
-          </span>
-          <span className={styles.kpiHint}>Tidak aktif, nilai rendah, atau banyak yang belum lulus</span>
-        </button>
-      </div>
+      )}
 
       <div className={`${styles.panel} ${styles.toolbar}`}>
         <label className={styles.searchBox}>
-          <span className="sr-only">Cari siswa</span>
+          <span className="sr-only">Cari akun</span>
           <Search size={18} className={styles.searchIcon} aria-hidden="true" />
           <input
             ref={searchRef}
@@ -296,11 +312,11 @@ export default function StudentTable({
 
       <div className={styles.panel} style={{ overflow: "hidden" }}>
         <div className={styles.tableScroll}>
-          <div className={styles.table} role="table" aria-label="Daftar siswa">
+          <div className={styles.table} role="table" aria-label="Daftar akun">
             <div className={styles.tableHead} role="row">
               <span role="columnheader" aria-sort={ariaSort("name")}>
                 <button type="button" className={styles.sortBtn} onClick={() => sortBy("name")}>
-                  Siswa{arrow("name")}
+                  Nama{arrow("name")}
                 </button>
               </span>
               <span role="columnheader" aria-sort={ariaSort("active")}>
@@ -331,7 +347,7 @@ export default function StudentTable({
 
             {visible.length === 0 && (
               <div className={styles.empty}>
-                <span className={styles.strong}>Tidak ada siswa yang cocok</span>
+                <span className={styles.strong}>Tidak ada akun yang cocok</span>
                 <span className={styles.muted}>Coba kata kunci lain atau ubah filter.</span>
               </div>
             )}
@@ -339,7 +355,7 @@ export default function StudentTable({
         </div>
         <div className={styles.footer}>
           <span>
-            Menampilkan {visible.length} dari {byProgram.length} siswa
+            Menampilkan {visible.length} dari {byProgram.length} akun
             {subjectId && " · progres & nilai dihitung untuk mapel terpilih"}
           </span>
           <span className={styles.legend}>
@@ -384,7 +400,7 @@ function StudentRow({
           <span className={styles.meta}>
             <span className={styles.ellipsis}>{r.username ? `@${r.username}` : r.email}</span>
             <span className={styles.programTag}>
-              {PROGRAMS.find((p) => p.value === r.program)?.label ?? r.program}
+              {accountLabel(r.role, r.program)}
             </span>
           </span>
           {r.attention && (

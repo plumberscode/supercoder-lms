@@ -17,16 +17,16 @@ export default async function GradebookPage({
   const params = await searchParams;
   const supabase = await createClient();
 
-  // Teaser tidak dinilai; Buku Nilai hanya untuk siswa Supercoder dan MINAS yang aktif.
+  // Semua akun aktif kecuali siswa teaser (tidak dinilai). Program admin/guru diabaikan karena
+  // akun baru otomatis berprogram teaser.
   const [catalog, submissions, studentsRes] = await Promise.all([
     fetchCatalog(supabase),
     fetchSubmissions(supabase),
     supabase
       .from("profiles")
-      .select("id, full_name, username, email, program, xp, level")
-      .eq("role", "student")
+      .select("id, full_name, username, email, role, program, xp, level")
       .neq("status", "inactive")
-      .neq("program", "teaser")
+      .or("role.in.(admin,teacher),and(role.eq.student,program.neq.teaser)")
       .order("full_name"),
   ]);
   if (studentsRes.error) throw new Error(studentsRes.error.message);
