@@ -1,4 +1,5 @@
 import { PASS_SCORE, isXpGrade } from "@/lib/reports";
+import { isStaff } from "@/lib/student-access";
 
 // Tipe submission yang menghasilkan nilai, sama dengan rapor bulanan.
 export const SCORED_TYPES = ["quiz", "code", "css", "web", "lesson", "project"] as const;
@@ -55,6 +56,8 @@ export interface GbStudent {
   full_name: string | null;
   username: string | null;
   email: string;
+  // Kosong dianggap siswa.
+  role?: string | null;
   program: string | null;
   xp: number | null;
   level: number | null;
@@ -99,14 +102,14 @@ function buildCatalog(input: CatalogInput) {
   const quizToLesson = new Map(input.quizzes.map((q) => [q.id, q.lesson_id]));
 
   const programTotals = new Map<string, number>();
-  const totalFor = (program: string | null) => {
-    const key = program || "supercoder";
-    if (!programTotals.has(key)) {
+  const totalFor = (program: string, role?: string | null) => {
+    if (isStaff(role)) return lessonById.size;
+    if (!programTotals.has(program)) {
       let n = 0;
-      for (const l of lessonById.values()) if (l.modulePrograms.includes(key)) n++;
-      programTotals.set(key, n);
+      for (const l of lessonById.values()) if (l.modulePrograms.includes(program)) n++;
+      programTotals.set(program, n);
     }
-    return programTotals.get(key)!;
+    return programTotals.get(program)!;
   };
 
   const resolve = (sub: GbSubmission) => {
@@ -126,6 +129,11 @@ export function scoreTone(score: number | null | undefined) {
 function average(values: number[]) {
   if (values.length === 0) return null;
   return Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+}
+
+// Admin/guru bisa membuka semua materi, siswa hanya materi program-nya (lihat canAccessModule).
+function countsFor(lesson: CatalogLesson, program: string, role?: string | null) {
+  return isStaff(role) || lesson.modulePrograms.includes(program);
 }
 
 // Satu percobaan yang sudah dinormalisasi: `score` hanya berisi nilai skala 0–100,
@@ -200,6 +208,7 @@ export interface GradebookRow {
   name: string;
   username: string | null;
   email: string;
+  role: string;
   program: string;
   xp: number;
   level: number;
@@ -247,13 +256,13 @@ export function summarizeStudents(
     const entries = byStudent.get(student.id) ?? [];
     const flat = entries.filter((e) => catalog.lessonById.has(e.lessonId)).map((e) => e.attempt);
     const stats = lessonStats(flat);
-    const total = catalog.totalFor(program);
+    const total = catalog.totalFor(program, student.role);
 
     let done = 0;
     let failing = 0;
     let passedThisWeek = 0;
     for (const [lessonId, s] of stats) {
-      const accessible = catalog.lessonById.get(lessonId)?.modulePrograms.includes(program);
+      const accessible = countsFor(catalog.lessonById.get(lessonId)!, program, student.role);
       if (s.passed) {
         if (accessible) done++;
         if (s.firstPassAt !== null && s.firstPassAt >= now - INACTIVE_DAYS * DAY_MS) passedThisWeek++;
@@ -278,7 +287,9 @@ export function summarizeStudents(
     const avgPrev30 = windowAverage(flat, now - 60 * DAY_MS, now - 30 * DAY_MS);
 
     let attention: string | null = null;
-    if (!last) {
+    if (isStaff(student.role)) {
+      // Admin/guru hanya mencoba soal, jadi tidak perlu ditandai.
+    } else if (!last) {
       attention = "Belum pernah mengerjakan";
     } else {
       const idleDays = Math.floor((now - last.at) / DAY_MS);
@@ -292,6 +303,7 @@ export function summarizeStudents(
       name: student.full_name || "Tanpa Nama",
       username: student.username,
       email: student.email,
+      role: student.role || "student",
       program,
       xp: student.xp ?? 0,
       level: student.level ?? 1,
@@ -384,6 +396,7 @@ export interface StudentProfile {
 
 export function buildStudentProfile(
   input: CatalogInput & {
+    role?: string | null;
     program: string | null;
     submissions: GbSubmission[];
     now: Date;
@@ -435,7 +448,7 @@ export function buildStudentProfile(
     };
   });
 
-  const accessible = [...catalog.lessonById.values()].filter((l) => l.modulePrograms.includes(program));
+  const accessible = [...catalog.lessonById.values()].filter((l) => countsFor(l, program, input.role));
   const lessonView = (l: CatalogLesson): ProfileLesson => ({
     id: l.id,
     title: l.title,

@@ -4,7 +4,7 @@ import { ChevronLeft, FileText, MessageCircle } from "lucide-react";
 import { createClient } from "@/utils/supabase/server";
 import { fetchCatalog, fetchSubmissions } from "@/lib/gradebook-data";
 import { INACTIVE_DAYS, buildStudentProfile, formatWita, relativeTime } from "@/lib/gradebook";
-import { PROGRAMS } from "@/lib/student-access";
+import { accountLabel } from "@/lib/student-access";
 import { buildWaLink } from "@/lib/whatsapp";
 import { LIMITED_SUBMISSION_TYPES, buildAttemptQuota } from "@/lib/attempts";
 import { ActivityTimeline, AttemptQuota, RetryList, ScoreSources, SubjectProgress } from "./sections";
@@ -43,7 +43,9 @@ export default async function StudentGradebookPage({
       : Promise.resolve({ data: null }),
   ]);
   const student = studentRes.data;
-  if (!student || student.role !== "student") notFound();
+  if (!student) notFound();
+  // Admin/guru ikut tampil agar jatah soalnya bisa direset; rapor dan kontak orang tua khusus siswa.
+  const isStudent = student.role === "student";
   if (quotaRes.error) console.error("Fetch attempt quota failed:", quotaRes.error);
   const quotaRows = buildAttemptQuota((quotaRes.data ?? []) as any[], catalog.lessons as any[]);
   // Tombol reset hanya untuk admin; server action-nya juga menolak selain admin.
@@ -52,6 +54,7 @@ export default async function StudentGradebookPage({
   const now = new Date();
   const profile = buildStudentProfile({
     ...catalog,
+    role: student.role,
     program: student.program,
     submissions,
     now,
@@ -134,7 +137,7 @@ export default async function StudentGradebookPage({
               <span>{student.username ? `@${student.username}` : student.email}</span>
               <span aria-hidden="true">·</span>
               <span className={styles.programTag} style={{ fontSize: "0.75rem" }}>
-                {PROGRAMS.find((p) => p.value === student.program)?.label ?? student.program}
+                {accountLabel(student.role, student.program)}
               </span>
               <span aria-hidden="true">·</span>
               <span>
@@ -152,7 +155,7 @@ export default async function StudentGradebookPage({
           </div>
         </div>
         <div className={styles.actions}>
-          {student.parent_whatsapp && (
+          {isStudent && student.parent_whatsapp && (
             <a
               href={buildWaLink(
                 student.parent_whatsapp,
@@ -166,13 +169,15 @@ export default async function StudentGradebookPage({
               WA orang tua{student.parent_name ? ` (${student.parent_name})` : ""}
             </a>
           )}
-          <Link
-            href={`/admin/gradebook/${student.id}/rapor${back ? `?back=${encodeURIComponent(back)}` : ""}`}
-            className={styles.btnMain}
-          >
-            <FileText size={16} aria-hidden="true" />
-            Rapor bulanan
-          </Link>
+          {isStudent && (
+            <Link
+              href={`/admin/gradebook/${student.id}/rapor${back ? `?back=${encodeURIComponent(back)}` : ""}`}
+              className={styles.btnMain}
+            >
+              <FileText size={16} aria-hidden="true" />
+              Rapor bulanan
+            </Link>
+          )}
         </div>
       </div>
 
